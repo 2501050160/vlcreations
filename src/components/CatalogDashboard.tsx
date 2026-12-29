@@ -1088,8 +1088,19 @@ export function CatalogDashboard({
         <p className="font-serif text-xl font-bold text-ink-900">
           VL <span className="gold-gradient-text">Creations</span>
         </p>
-        <p className="mt-1 text-xs text-ink-400">
-          Full-stack Next.js catalog • Ready for Vercel deployment • {stats.totalProducts} unique VLA coded creations
+        <p className="mt-1.5 text-xs font-medium text-ink-600">
+          Lankelapalem Junction, Visakhapatnam, Andhra Pradesh
+        </p>
+        <p className="mt-1 text-[11px] text-ink-400">
+          WhatsApp:{' '}
+          <a
+            href="https://wa.me/919849899577"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-emerald-700 hover:underline"
+          >
+            +91 98498 99577
+          </a>
         </p>
       </footer>
 
