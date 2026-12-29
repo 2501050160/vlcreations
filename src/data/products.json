@@ -1,0 +1,682 @@
+[
+    {
+        "code":  "VLA-001",
+        "shortNumber":  "001",
+        "name":  "Creation VLA-001",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-001.jpg",
+        "width":  864,
+        "height":  1152,
+        "aspectRatio":  0.75,
+        "price":  29,
+        "mrp":  60,
+        "discountAmount":  31,
+        "discountPercent":  52,
+        "pricePending":  false,
+        "category":  "hair-clip",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-002",
+        "shortNumber":  "002",
+        "name":  "Creation VLA-002",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-002.jpg",
+        "width":  1024,
+        "height":  1024,
+        "aspectRatio":  1,
+        "price":  29,
+        "mrp":  70,
+        "discountAmount":  41,
+        "discountPercent":  59,
+        "pricePending":  false,
+        "category":  "hair-clip",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-003",
+        "shortNumber":  "003",
+        "name":  "Creation VLA-003",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-003.jpg",
+        "width":  1024,
+        "height":  1024,
+        "aspectRatio":  1,
+        "price":  29,
+        "mrp":  80,
+        "discountAmount":  51,
+        "discountPercent":  64,
+        "pricePending":  false,
+        "category":  "hair-clip",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-004",
+        "shortNumber":  "004",
+        "name":  "Creation VLA-004",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-004.jpg",
+        "width":  1024,
+        "height":  1024,
+        "aspectRatio":  1,
+        "price":  29,
+        "mrp":  90,
+        "discountAmount":  61,
+        "discountPercent":  68,
+        "pricePending":  false,
+        "category":  "hair-clip",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-005",
+        "shortNumber":  "005",
+        "name":  "Creation VLA-005",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-005.jpg",
+        "width":  1024,
+        "height":  1024,
+        "aspectRatio":  1,
+        "price":  29,
+        "mrp":  60,
+        "discountAmount":  31,
+        "discountPercent":  52,
+        "pricePending":  false,
+        "category":  "hair-clip",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-006",
+        "shortNumber":  "006",
+        "name":  "Creation VLA-006",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-006.jpg",
+        "width":  1024,
+        "height":  1024,
+        "aspectRatio":  1,
+        "price":  39,
+        "mrp":  80,
+        "discountAmount":  41,
+        "discountPercent":  51,
+        "pricePending":  false,
+        "category":  "hair-clip",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-007",
+        "shortNumber":  "007",
+        "name":  "Creation VLA-007",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-007.jpg",
+        "width":  1024,
+        "height":  1024,
+        "aspectRatio":  1,
+        "price":  39,
+        "mrp":  90,
+        "discountAmount":  51,
+        "discountPercent":  57,
+        "pricePending":  false,
+        "category":  "hair-clip",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-008",
+        "shortNumber":  "008",
+        "name":  "Creation VLA-008",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-008.jpg",
+        "width":  1024,
+        "height":  1024,
+        "aspectRatio":  1,
+        "price":  39,
+        "mrp":  100,
+        "discountAmount":  61,
+        "discountPercent":  61,
+        "pricePending":  false,
+        "category":  "hair-clip",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-009",
+        "shortNumber":  "009",
+        "name":  "Creation VLA-009",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-009.jpg",
+        "width":  1024,
+        "height":  1024,
+        "aspectRatio":  1,
+        "price":  39,
+        "mrp":  110,
+        "discountAmount":  71,
+        "discountPercent":  65,
+        "pricePending":  false,
+        "category":  "hair-clip",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-011",
+        "shortNumber":  "011",
+        "name":  "Creation VLA-011",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-011.jpg",
+        "width":  1200,
+        "height":  797,
+        "aspectRatio":  1.506,
+        "price":  49,
+        "mrp":  80,
+        "discountAmount":  31,
+        "discountPercent":  39,
+        "pricePending":  false,
+        "category":  "hair-clip-extension-clips",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-012",
+        "shortNumber":  "012",
+        "name":  "Creation VLA-012",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-012.jpg",
+        "width":  995,
+        "height":  1210,
+        "aspectRatio":  0.822,
+        "price":  49,
+        "mrp":  120,
+        "discountAmount":  71,
+        "discountPercent":  59,
+        "pricePending":  false,
+        "category":  "hair-clip",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-013",
+        "shortNumber":  "013",
+        "name":  "Creation VLA-013",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-013.jpg",
+        "width":  669,
+        "height":  1188,
+        "aspectRatio":  0.563,
+        "price":  49,
+        "mrp":  90,
+        "discountAmount":  41,
+        "discountPercent":  46,
+        "pricePending":  false,
+        "category":  "hair-clip",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-014",
+        "shortNumber":  "014",
+        "name":  "Creation VLA-014",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-014.jpg",
+        "width":  1200,
+        "height":  927,
+        "aspectRatio":  1.294,
+        "price":  59,
+        "mrp":  120,
+        "discountAmount":  61,
+        "discountPercent":  51,
+        "pricePending":  false,
+        "category":  "safety-pin",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-015",
+        "shortNumber":  "015",
+        "name":  "Creation VLA-015",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-015.jpg",
+        "width":  1200,
+        "height":  800,
+        "aspectRatio":  1.5,
+        "price":  59,
+        "mrp":  130,
+        "discountAmount":  71,
+        "discountPercent":  55,
+        "pricePending":  false,
+        "category":  "horizontal-hair-clip",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-017",
+        "shortNumber":  "017",
+        "name":  "Creation VLA-017",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-017.jpg",
+        "width":  1114,
+        "height":  1200,
+        "aspectRatio":  0.928,
+        "price":  59,
+        "mrp":  110,
+        "discountAmount":  51,
+        "discountPercent":  46,
+        "pricePending":  false,
+        "category":  "hair-clip",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-018",
+        "shortNumber":  "018",
+        "name":  "Creation VLA-018",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-018.jpg",
+        "width":  681,
+        "height":  1210,
+        "aspectRatio":  0.563,
+        "price":  59,
+        "mrp":  120,
+        "discountAmount":  61,
+        "discountPercent":  51,
+        "pricePending":  false,
+        "category":  "hair-clip",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-019",
+        "shortNumber":  "019",
+        "name":  "Creation VLA-019",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-019.jpg",
+        "width":  1027,
+        "height":  1200,
+        "aspectRatio":  0.856,
+        "price":  59,
+        "mrp":  130,
+        "discountAmount":  71,
+        "discountPercent":  55,
+        "pricePending":  false,
+        "category":  "hair-clip",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-021",
+        "shortNumber":  "021",
+        "name":  "Creation VLA-021",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-021.jpg",
+        "width":  610,
+        "height":  1166,
+        "aspectRatio":  0.523,
+        "price":  69,
+        "mrp":  130,
+        "discountAmount":  61,
+        "discountPercent":  47,
+        "pricePending":  false,
+        "category":  "hair-clip",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-022",
+        "shortNumber":  "022",
+        "name":  "Creation VLA-022",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-022.jpg",
+        "width":  588,
+        "height":  1166,
+        "aspectRatio":  0.504,
+        "price":  109,
+        "mrp":  220,
+        "discountAmount":  111,
+        "discountPercent":  50,
+        "pricePending":  false,
+        "category":  "hair-clip",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-023",
+        "shortNumber":  "023",
+        "name":  "Creation VLA-023",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-023.jpg",
+        "width":  657,
+        "height":  1166,
+        "aspectRatio":  0.563,
+        "price":  119,
+        "mrp":  240,
+        "discountAmount":  121,
+        "discountPercent":  50,
+        "pricePending":  false,
+        "category":  "pendant-earrings",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-024",
+        "shortNumber":  "024",
+        "name":  "Creation VLA-024",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-024.jpg",
+        "width":  894,
+        "height":  1166,
+        "aspectRatio":  0.767,
+        "price":  119,
+        "mrp":  250,
+        "discountAmount":  131,
+        "discountPercent":  52,
+        "pricePending":  false,
+        "category":  "pendant-earrings",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-026",
+        "shortNumber":  "026",
+        "name":  "Creation VLA-026",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-026.jpg",
+        "width":  931,
+        "height":  1200,
+        "aspectRatio":  0.776,
+        "price":  129,
+        "mrp":  260,
+        "discountAmount":  131,
+        "discountPercent":  50,
+        "pricePending":  false,
+        "category":  "hair-clip-extension-clips",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-027",
+        "shortNumber":  "027",
+        "name":  "Creation VLA-027",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-027.jpg",
+        "width":  1024,
+        "height":  1024,
+        "aspectRatio":  1,
+        "price":  129,
+        "mrp":  250,
+        "discountAmount":  121,
+        "discountPercent":  48,
+        "pricePending":  false,
+        "category":  "earrings-extension",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-029",
+        "shortNumber":  "029",
+        "name":  "Creation VLA-029",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-029.jpg",
+        "width":  855,
+        "height":  1200,
+        "aspectRatio":  0.712,
+        "price":  129,
+        "mrp":  240,
+        "discountAmount":  111,
+        "discountPercent":  46,
+        "pricePending":  false,
+        "category":  "hair-clip-extension-clips",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-030",
+        "shortNumber":  "030",
+        "name":  "Creation VLA-030",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-030.jpg",
+        "width":  1024,
+        "height":  1024,
+        "aspectRatio":  1,
+        "price":  149,
+        "mrp":  300,
+        "discountAmount":  151,
+        "discountPercent":  50,
+        "pricePending":  false,
+        "category":  "only-earrings",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-032",
+        "shortNumber":  "032",
+        "name":  "Creation VLA-032",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-032.jpg",
+        "width":  974,
+        "height":  1200,
+        "aspectRatio":  0.812,
+        "price":  149,
+        "mrp":  350,
+        "discountAmount":  201,
+        "discountPercent":  57,
+        "pricePending":  false,
+        "category":  "hair-clip-earrings",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-033",
+        "shortNumber":  "033",
+        "name":  "Creation VLA-033",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-033.jpg",
+        "width":  1052,
+        "height":  1166,
+        "aspectRatio":  0.902,
+        "price":  179,
+        "mrp":  350,
+        "discountAmount":  171,
+        "discountPercent":  49,
+        "pricePending":  false,
+        "category":  "hair-clip-extension",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-034",
+        "shortNumber":  "034",
+        "name":  "Creation VLA-034",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-034.jpg",
+        "width":  868,
+        "height":  1200,
+        "aspectRatio":  0.723,
+        "price":  199,
+        "mrp":  400,
+        "discountAmount":  201,
+        "discountPercent":  50,
+        "pricePending":  false,
+        "category":  "hair-clip-extension-clips",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-036",
+        "shortNumber":  "036",
+        "name":  "Creation VLA-036",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-036.jpg",
+        "width":  901,
+        "height":  1200,
+        "aspectRatio":  0.751,
+        "price":  249,
+        "mrp":  450,
+        "discountAmount":  201,
+        "discountPercent":  45,
+        "pricePending":  false,
+        "category":  "hair-clip-extension-clips",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-037",
+        "shortNumber":  "037",
+        "name":  "Creation VLA-037",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-037.jpg",
+        "width":  657,
+        "height":  1166,
+        "aspectRatio":  0.563,
+        "price":  299,
+        "mrp":  600,
+        "discountAmount":  301,
+        "discountPercent":  50,
+        "pricePending":  false,
+        "category":  "earrings-with-extension",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-038",
+        "shortNumber":  "038",
+        "name":  "Creation VLA-038",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-038.jpg",
+        "width":  791,
+        "height":  1166,
+        "aspectRatio":  0.678,
+        "price":  349,
+        "mrp":  700,
+        "discountAmount":  351,
+        "discountPercent":  50,
+        "pricePending":  false,
+        "category":  "full-set",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-039",
+        "shortNumber":  "039",
+        "name":  "Creation VLA-039",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-039.jpg",
+        "width":  841,
+        "height":  1166,
+        "aspectRatio":  0.721,
+        "price":  349,
+        "mrp":  650,
+        "discountAmount":  301,
+        "discountPercent":  46,
+        "pricePending":  false,
+        "category":  "full-set",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-040",
+        "shortNumber":  "040",
+        "name":  "Creation VLA-040",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-040.jpg",
+        "width":  842,
+        "height":  1200,
+        "aspectRatio":  0.702,
+        "price":  79,
+        "mrp":  160,
+        "discountAmount":  81,
+        "discountPercent":  51,
+        "pricePending":  false,
+        "category":  "hair-clip-extension-clips",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    },
+    {
+        "code":  "VLA-041",
+        "shortNumber":  "041",
+        "name":  "Creation VLA-041",
+        "originalFile":  "",
+        "imageUrl":  "/products/VLA-041.jpg",
+        "width":  654,
+        "height":  1210,
+        "aspectRatio":  0.54,
+        "price":  79,
+        "mrp":  150,
+        "discountAmount":  71,
+        "discountPercent":  47,
+        "pricePending":  false,
+        "category":  "hair-clip",
+        "tags":  [
+
+                 ],
+        "inStock":  true
+    }
+]

@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #fbf7f0;
+    color: #1e1916;
+  }
+
+  body {
+    background-color: #fbf7f0;
+    color: #1e1916;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Soft warm silk-paper ambient light background */
+.atelier-bg {
+  background-color: #fbf7f0;
+  background-image:
+    radial-gradient(at 8% 6%, rgba(240, 223, 186, 0.55) 0px, transparent 48%),
+    radial-gradient(at 92% 10%, rgba(244, 211, 208, 0.45) 0px, transparent 46%),
+    radial-gradient(at 52% 48%, rgba(255, 253, 249, 0.85) 0px, transparent 58%),
+    radial-gradient(at 15% 88%, rgba(240, 223, 186, 0.35) 0px, transparent 50%),
+    radial-gradient(at 85% 92%, rgba(244, 211, 208, 0.35) 0px, transparent 48%);
+  background-attachment: fixed;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(120deg, #946b27 0%, #c89a45 45%, #8a5a3a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass-surface {
+  background: rgba(255, 253, 249, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.glass-card {
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Subtle custom scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f5ede0;
+}
+::-webkit-scrollbar-thumb {
+  background: #d7c3a3;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b8893a;
+}
+
+/* Delicate sparkle shimmer sweep on card hover */
+.card-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.38) 45%,
+    rgba(255, 247, 224, 0.25) 52%,
+    transparent 75%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.group:hover .card-shimmer::after {
+  transform: translateX(120%);
+}

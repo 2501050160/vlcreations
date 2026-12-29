@@ -1,0 +1,90 @@
+[
+  {
+    "id": "hair-clip",
+    "label": "Hair Clip",
+    "shortLabel": "Hair Clip",
+    "description": "Handcrafted decorative hair clips and kundan hair pins",
+    "accent": "emerald",
+    "icon": "flower"
+  },
+  {
+    "id": "hair-clip-extension-clips",
+    "label": "Hair Clip & Extension Clips",
+    "shortLabel": "Clip + Ext Clips",
+    "description": "Matching hair clip paired with hair extension clips",
+    "accent": "teal",
+    "icon": "feather"
+  },
+  {
+    "id": "horizontal-hair-clip",
+    "label": "Horizontal Hair Clip",
+    "shortLabel": "Horizontal Clip",
+    "description": "Statement wide horizontal festive hair clip",
+    "accent": "amber",
+    "icon": "sparkles"
+  },
+  {
+    "id": "safety-pin",
+    "label": "Shoulder / Safety Pin",
+    "shortLabel": "Safety Pin",
+    "description": "Ornamental saree & shoulder safety pin clips",
+    "accent": "rose",
+    "icon": "pin"
+  },
+  {
+    "id": "pendant-earrings",
+    "label": "Pendant & Earrings",
+    "shortLabel": "Pendant + Earrings",
+    "description": "Coordinated pendant and matching earring sets",
+    "accent": "pink",
+    "icon": "gem"
+  },
+  {
+    "id": "only-earrings",
+    "label": "Only Earrings",
+    "shortLabel": "Earrings",
+    "description": "Standalone jhumkas and statement earrings",
+    "accent": "violet",
+    "icon": "moon"
+  },
+  {
+    "id": "earrings-extension",
+    "label": "Earrings Extension",
+    "shortLabel": "Ear Extension",
+    "description": "Pearl & beaded sahara ear extension chains",
+    "accent": "indigo",
+    "icon": "link"
+  },
+  {
+    "id": "earrings-with-extension",
+    "label": "Earrings & Extension Chain",
+    "shortLabel": "Earrings + Ext",
+    "description": "Matching earrings paired with sahara extension chains",
+    "accent": "purple",
+    "icon": "star"
+  },
+  {
+    "id": "hair-clip-earrings",
+    "label": "Hair Clip & Earrings",
+    "shortLabel": "Clip + Earrings",
+    "description": "Coordinated hair clip and matching earrings combo",
+    "accent": "rose",
+    "icon": "crown"
+  },
+  {
+    "id": "hair-clip-extension",
+    "label": "Hair Clip & Extension",
+    "shortLabel": "Clip + Extension",
+    "description": "Statement hair clip with attached sahara pearl chains",
+    "accent": "orange",
+    "icon": "link"
+  },
+  {
+    "id": "full-set",
+    "label": "Complete Set",
+    "shortLabel": "Full Set",
+    "description": "Earrings, extension chain, hair clip & extension clips set",
+    "accent": "amber",
+    "icon": "crown"
+  }
+]
