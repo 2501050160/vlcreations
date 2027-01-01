@@ -30,6 +30,7 @@ export interface Product {
   category: Exclude<CategoryId, 'all'>;
   tags: string[];
   inStock: boolean;
+  hidden?: boolean;
 }
 
 export interface Category {
@@ -62,3 +63,36 @@ export interface CatalogStats {
 }
 
 export type SortOption = 'code-asc' | 'price-asc' | 'price-desc' | 'discount-desc';
+
+export interface StoreSettings {
+  publicPricesEnabled: boolean;
+  updatedAt: string;
+}
+
+export type OrderStatus = 'pending' | 'confirmed' | 'ignored';
+
+export interface OrderItem {
+  code: string;
+  category: string;
+  quantity: number;
+  price: number | null;
+  mrp: number | null;
+  lineTotal: number | null;
+}
+
+export interface OrderRecord {
+  id: string;
+  customerName: string;
+  customerPhone: string;
+  customerNote: string;
+  items: OrderItem[];
+  totalItems: number;
+  subtotal: number;
+  totalSavings: number;
+  pricesIncluded: boolean;
+  source: 'whatsapp' | 'copy';
+  status: OrderStatus;
+  seenByAdmin: boolean;
+  createdAt: string;
+  updatedAt: string;
+}

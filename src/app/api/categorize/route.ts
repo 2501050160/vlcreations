@@ -1,34 +1,20 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { getRequestSession } from '@/lib/auth';
-import { normalizeCode, readProducts, writeProducts } from '@/lib/catalog';
+import { getRequestAdminSession, getRequestSession } from '@/lib/auth';
+import { normalizeCode, readProducts, VALID_CATEGORY_IDS, writeProducts } from '@/lib/catalog';
 import type { CategoryId } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
 
-const validCategoryIds = [
-  'hair-clip',
-  'hair-clip-extension-clips',
-  'horizontal-hair-clip',
-  'safety-pin',
-  'pendant-earrings',
-  'only-earrings',
-  'earrings-extension',
-  'earrings-with-extension',
-  'hair-clip-earrings',
-  'hair-clip-extension',
-  'full-set',
-  'uncategorized',
-] as const;
-
 const bulkSchema = z.object({
-  category: z.enum(validCategoryIds),
+  category: z.enum(VALID_CATEGORY_IDS),
   codes: z.array(z.string().min(1)).min(1).max(200),
 });
 
 export async function POST(req: NextRequest) {
   const session = getRequestSession(req);
-  if (!session.authenticated) {
+  const adminSession = getRequestAdminSession(req);
+  if (!session.authenticated && !adminSession.authenticated) {
     return NextResponse.json(
       { error: 'Please log in to categorize products.' },
       { status: 401 }

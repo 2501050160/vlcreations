@@ -29,6 +29,7 @@ interface CartDrawerProps {
   products: Product[];
   categories: Category[];
   isAuthenticated: boolean;
+  publicPricesEnabled: boolean;
   showPrices: boolean;
   onClose: () => void;
   onUpdateQty: (code: string, delta: number) => void;
@@ -43,6 +44,7 @@ export function CartDrawer({
   products,
   categories,
   isAuthenticated,
+  publicPricesEnabled,
   showPrices,
   onClose,
   onUpdateQty,
@@ -88,10 +90,11 @@ export function CartDrawer({
     [enriched]
   );
 
-  const includePricesInQuote = isAuthenticated && showPrices;
+  const canViewPrices = isAuthenticated || publicPricesEnabled;
+  const includePricesInQuote = canViewPrices && showPrices;
 
   const { subtotal, totalMrp, totalSavings } = useMemo(() => {
-    if (!isAuthenticated) return { subtotal: 0, totalMrp: 0, totalSavings: 0 };
+    if (!canViewPrices) return { subtotal: 0, totalMrp: 0, totalSavings: 0 };
     let sub = 0;
     let mrpSum = 0;
     for (const i of enriched) {
@@ -101,7 +104,7 @@ export function CartDrawer({
       }
     }
     return { subtotal: sub, totalMrp: mrpSum, totalSavings: Math.max(0, mrpSum - sub) };
-  }, [enriched, isAuthenticated]);
+  }, [enriched, canViewPrices]);
 
   const buildWhatsAppMessage = () => {
     const lines: string[] = [
@@ -164,9 +167,26 @@ export function CartDrawer({
     return true;
   };
 
+  const logOrderRequest = (source: 'whatsapp' | 'copy') => {
+    fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        customerName: customerName.trim(),
+        customerPhone: customerPhone.trim(),
+        customerNote: customerNote.trim(),
+        source,
+        items: enriched.map((e) => ({ code: e.code, quantity: e.quantity })),
+      }),
+    }).catch(() => {
+      // non-blocking so WhatsApp always opens cleanly
+    });
+  };
+
   const handleSendWhatsApp = (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateForm()) return;
+    logOrderRequest('whatsapp');
     const msg = buildWhatsAppMessage();
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
@@ -175,6 +195,7 @@ export function CartDrawer({
 
   const handleCopyMessage = () => {
     if (!validateForm()) return;
+    logOrderRequest('copy');
     const msg = buildWhatsAppMessage();
     navigator.clipboard?.writeText(msg).catch(() => {});
     setCopied(true);

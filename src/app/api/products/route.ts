@@ -1,17 +1,28 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getRequestSession, redactProduct, redactStats } from '@/lib/auth';
+import {
+  getRequestAdminSession,
+  getRequestSession,
+  redactProduct,
+  redactStats,
+} from '@/lib/auth';
 import {
   computeStats,
   filterAndSortProducts,
   readCategories,
   readProducts,
 } from '@/lib/catalog';
+import { readSettings } from '@/lib/store';
 import type { SortOption } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(req: NextRequest) {
   const session = getRequestSession(req);
+  const adminSession = getRequestAdminSession(req);
+  const settings = await readSettings();
+  const canViewPrices =
+    session.authenticated || adminSession.authenticated || settings.publicPricesEnabled;
+
   const { searchParams } = new URL(req.url);
   const category = searchParams.get('category') ?? 'all';
   const search = searchParams.get('search') ?? '';
@@ -20,33 +31,38 @@ export async function GET(req: NextRequest) {
   const maxPriceRaw = searchParams.get('maxPrice');
   const requestedSort = (searchParams.get('sort') ?? 'code-asc') as SortOption;
 
-  const [allProducts, categories] = await Promise.all([readProducts(), readCategories()]);
+  const [allProductsRaw, categories] = await Promise.all([readProducts(), readCategories()]);
 
-  // Never allow unauthenticated callers to leak prices via query/sort filters
-  const effectiveProducts = session.authenticated
-    ? allProducts
-    : allProducts.map(redactProduct);
+  // Hide admin-hidden products from normal users
+  const visibleProducts = allProductsRaw.filter((p) => !p.hidden);
 
-  const effectiveSort: SortOption = session.authenticated ? requestedSort : 'code-asc';
+  // Never allow callers without price access to leak prices via query/sort filters
+  const effectiveProducts = canViewPrices
+    ? visibleProducts
+    : visibleProducts.map(redactProduct);
+
+  const effectiveSort: SortOption = canViewPrices ? requestedSort : 'code-asc';
 
   const products = filterAndSortProducts(effectiveProducts, {
     category,
     search,
-    priceTier: session.authenticated && priceTierRaw ? Number(priceTierRaw) : null,
-    minPrice: session.authenticated && minPriceRaw ? Number(minPriceRaw) : null,
-    maxPrice: session.authenticated && maxPriceRaw ? Number(maxPriceRaw) : null,
+    priceTier: canViewPrices && priceTierRaw ? Number(priceTierRaw) : null,
+    minPrice: canViewPrices && minPriceRaw ? Number(minPriceRaw) : null,
+    maxPrice: canViewPrices && maxPriceRaw ? Number(maxPriceRaw) : null,
     sort: effectiveSort,
   });
 
-  const rawStats = computeStats(allProducts, categories);
-  const stats = session.authenticated ? rawStats : redactStats(rawStats);
+  const rawStats = computeStats(visibleProducts, categories);
+  const stats = canViewPrices ? rawStats : redactStats(rawStats);
 
   return NextResponse.json({
     authenticated: session.authenticated,
     username: session.username,
+    publicPricesEnabled: settings.publicPricesEnabled,
+    canViewPrices,
     products,
     total: products.length,
-    catalogTotal: allProducts.length,
+    catalogTotal: visibleProducts.length,
     stats,
   });
 }

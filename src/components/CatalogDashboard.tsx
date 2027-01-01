@@ -15,12 +15,14 @@ import {
   LogOut,
   RefreshCw,
   Search,
+  ShieldCheck,
   ShoppingBag,
   Sparkles,
   Tag,
   User,
   X,
 } from 'lucide-react';
+import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { CatalogStats, Category, CategoryId, Product, SortOption } from '@/lib/types';
 import { BulkCategorizeDrawer } from './BulkCategorizeDrawer';
@@ -37,6 +39,7 @@ interface CatalogDashboardProps {
   initialStats: CatalogStats;
   initialAuthenticated: boolean;
   initialUsername: string | null;
+  initialPublicPricesEnabled: boolean;
 }
 
 type ViewMode = 'grid' | 'masonry' | 'sheet';
@@ -94,14 +97,16 @@ export function CatalogDashboard({
   initialStats,
   initialAuthenticated,
   initialUsername,
+  initialPublicPricesEnabled,
 }: CatalogDashboardProps) {
   const [products, setProducts] = useState<Product[]>(initialProducts);
   const [categories] = useState<Category[]>(initialCategories);
   const [stats, setStats] = useState<CatalogStats>(initialStats);
 
-  // Auth states — prices are locked until signed in
+  // Auth & global public-rates states
   const [isAuthenticated, setIsAuthenticated] = useState(initialAuthenticated);
   const [username, setUsername] = useState<string | null>(initialUsername);
+  const [publicPricesEnabled, setPublicPricesEnabled] = useState(initialPublicPricesEnabled);
   const [loginOpen, setLoginOpen] = useState(false);
 
   // Key interactive states
@@ -121,7 +126,8 @@ export function CatalogDashboard({
   const [toast, setToast] = useState<ToastMessage | null>(null);
   const [refreshing, setRefreshing] = useState(false);
 
-  const pricesVisible = isAuthenticated && showPrices;
+  const canViewPrices = isAuthenticated || publicPricesEnabled;
+  const pricesVisible = canViewPrices && showPrices;
 
   // Load persisted client preferences cleanly
   useEffect(() => {
@@ -279,6 +285,9 @@ export function CatalogDashboard({
         setStats(data.stats);
         setIsAuthenticated(Boolean(data.authenticated));
         setUsername(data.username ?? null);
+        if (typeof data.publicPricesEnabled === 'boolean') {
+          setPublicPricesEnabled(data.publicPricesEnabled);
+        }
         if (!silent) showToast('Catalog synced with backend API', 'emerald');
       }
     } catch {
@@ -393,7 +402,7 @@ export function CatalogDashboard({
     }
 
     result.sort((a, b) => {
-      if (!isAuthenticated) {
+      if (!canViewPrices) {
         return a.code.localeCompare(b.code);
       }
       switch (sortBy) {
@@ -419,7 +428,7 @@ export function CatalogDashboard({
     });
 
     return result;
-  }, [products, activeCategory, onlyFavorites, favorites, pricesVisible, isAuthenticated, activePriceTier, searchQuery, sortBy]);
+  }, [products, activeCategory, onlyFavorites, favorites, pricesVisible, canViewPrices, activePriceTier, searchQuery, sortBy]);
 
   const selectedIndex = useMemo(
     () => (selectedCode ? filteredProducts.findIndex((p) => p.code === selectedCode) : -1),
@@ -503,7 +512,7 @@ export function CatalogDashboard({
                 code — click any badge to copy it for quick categorization.
               </motion.p>
 
-              {/* Hero Primary Action Buttons — Login ONLY when signed out */}
+              {/* Hero Primary Action Buttons — Login (+ price toggle if admin enabled public rates) */}
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -511,16 +520,30 @@ export function CatalogDashboard({
                 className="mt-6 flex flex-wrap items-center gap-3"
               >
                 {!isAuthenticated ? (
-                  <motion.button
-                    type="button"
-                    whileHover={{ scale: 1.03 }}
-                    whileTap={{ scale: 0.96 }}
-                    onClick={() => setLoginOpen(true)}
-                    className="relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-gradient-to-r from-[#2e2622] to-[#4a3b33] px-6 py-3 text-sm font-semibold text-white shadow-gold transition hover:from-champagne-600 hover:to-champagne-500"
-                  >
-                    <LogIn className="h-4 w-4 text-champagne-300" />
-                    <span>Login</span>
-                  </motion.button>
+                  <>
+                    <motion.button
+                      type="button"
+                      whileHover={{ scale: 1.03 }}
+                      whileTap={{ scale: 0.96 }}
+                      onClick={() => setLoginOpen(true)}
+                      className="relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-gradient-to-r from-[#2e2622] to-[#4a3b33] px-6 py-3 text-sm font-semibold text-white shadow-gold transition hover:from-champagne-600 hover:to-champagne-500"
+                    >
+                      <LogIn className="h-4 w-4 text-champagne-300" />
+                      <span>Login</span>
+                    </motion.button>
+                    {publicPricesEnabled && (
+                      <motion.button
+                        type="button"
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.97 }}
+                        onClick={handleTogglePrices}
+                        className="inline-flex items-center gap-2 rounded-full border border-[#e3d4bc] bg-white px-4 py-3 text-sm font-semibold text-ink-800 shadow-sm transition hover:border-champagne-400 hover:bg-champagne-100/60"
+                      >
+                        {showPrices ? <EyeOff className="h-4 w-4 text-champagne-600" /> : <Eye className="h-4 w-4 text-champagne-600" />}
+                        <span>{showPrices ? 'Hide Prices' : 'Show Prices'}</span>
+                      </motion.button>
+                    )}
+                  </>
                 ) : (
                   <>
                     {/* STAR BUTTON: Show / Hide ALL Prices */}
@@ -680,14 +703,14 @@ export function CatalogDashboard({
                     className="rounded-2xl border border-[#ece1cf] bg-white/90 p-3.5 shadow-sm"
                   >
                     <p className="text-[10px] font-semibold uppercase tracking-widest text-ink-400">
-                      {isAuthenticated ? 'View Mode' : 'Prices'}
+                      {canViewPrices ? 'View Mode' : 'Prices'}
                     </p>
                     <p className="mt-1 flex items-center gap-1.5 font-serif text-2xl font-bold leading-tight text-ink-900">
-                      {!isAuthenticated && <Lock className="h-4 w-4 text-champagne-500" />}
-                      {isAuthenticated ? 'Gallery' : 'Locked'}
+                      {!canViewPrices && <Lock className="h-4 w-4 text-champagne-500" />}
+                      {canViewPrices ? 'Gallery' : 'Locked'}
                     </p>
                     <p className="mt-1 text-[11px] font-medium text-champagne-600">
-                      {isAuthenticated ? 'Prices hidden' : 'Login to view'}
+                      {canViewPrices ? 'Prices hidden' : 'Login to view'}
                     </p>
                   </motion.div>
                 )}
@@ -799,8 +822,8 @@ export function CatalogDashboard({
                 <span className="font-mono">{favorites.length}</span>
               </button>
 
-              {/* Sort dropdown — price options only visible after login */}
-              {isAuthenticated && (
+              {/* Sort dropdown — visible when rates are accessible */}
+              {canViewPrices && (
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortOption)}
@@ -1101,6 +1124,14 @@ export function CatalogDashboard({
           >
             +91 98498 99577
           </a>
+          {' · '}
+          <Link
+            href="/admin"
+            className="inline-flex items-center gap-1 font-medium text-ink-400 transition hover:text-champagne-600"
+          >
+            <ShieldCheck className="h-3 w-3" />
+            Admin
+          </Link>
         </p>
       </footer>
 
@@ -1109,6 +1140,7 @@ export function CatalogDashboard({
         product={selectedProduct}
         categories={categories}
         isAuthenticated={isAuthenticated}
+        canViewPrices={canViewPrices}
         showPrices={pricesVisible}
         isFavorite={selectedProduct ? favorites.includes(selectedProduct.code) : false}
         cartQty={selectedProduct ? cartMap.get(selectedProduct.code) ?? 0 : 0}
@@ -1139,6 +1171,7 @@ export function CatalogDashboard({
         products={products}
         categories={categories}
         isAuthenticated={isAuthenticated}
+        publicPricesEnabled={publicPricesEnabled}
         showPrices={pricesVisible}
         onClose={() => setCartOpen(false)}
         onUpdateQty={handleUpdateCartQty}

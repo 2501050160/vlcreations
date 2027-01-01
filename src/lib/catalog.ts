@@ -1,11 +1,25 @@
 import { promises as fs } from 'fs';
 import path from 'path';
-import bundledProducts from '@/data/products.json';
 import bundledCategories from '@/data/categories.json';
+import { readStoreProducts, writeStoreProducts } from './store';
 import type { CatalogStats, Category, Product, SortOption } from './types';
 
-const PRODUCTS_PATH = path.join(process.cwd(), 'src', 'data', 'products.json');
 const CATEGORIES_PATH = path.join(process.cwd(), 'src', 'data', 'categories.json');
+
+export const VALID_CATEGORY_IDS = [
+  'hair-clip',
+  'hair-clip-extension-clips',
+  'horizontal-hair-clip',
+  'safety-pin',
+  'pendant-earrings',
+  'only-earrings',
+  'earrings-extension',
+  'earrings-with-extension',
+  'hair-clip-earrings',
+  'hair-clip-extension',
+  'full-set',
+  'uncategorized',
+] as const;
 
 export function normalizeCode(input: string): string {
   const cleaned = input.trim().toUpperCase();
@@ -20,12 +34,7 @@ export function normalizeCode(input: string): string {
 }
 
 export async function readProducts(): Promise<Product[]> {
-  try {
-    const raw = await fs.readFile(PRODUCTS_PATH, 'utf-8');
-    return JSON.parse(raw) as Product[];
-  } catch {
-    return bundledProducts as Product[];
-  }
+  return readStoreProducts();
 }
 
 export async function readCategories(): Promise<Category[]> {
@@ -37,21 +46,26 @@ export async function readCategories(): Promise<Category[]> {
   }
 }
 
-export async function writeProducts(products: Product[]): Promise<{ persisted: boolean; message?: string }> {
-  try {
-    await fs.writeFile(PRODUCTS_PATH, JSON.stringify(products, null, 2), 'utf-8');
-    return { persisted: true };
-  } catch (err) {
-    const error = err as NodeJS.ErrnoException;
-    if (error.code === 'EROFS' || error.code === 'EACCES') {
-      return {
-        persisted: false,
-        message:
-          'Running on a read-only deployment filesystem. Changes are applied locally in the session; update src/data/products.json or connect Vercel KV/Postgres for permanent cloud edits.',
-      };
+export async function writeProducts(products: Product[]) {
+  return writeStoreProducts(products);
+}
+
+export function getNextProductCode(products: Product[]): { code: string; shortNumber: string } {
+  let maxNum = 0;
+  for (const p of products) {
+    const m = p.code.match(/VLA-(\d+)/i);
+    if (m) {
+      const n = parseInt(m[1], 10);
+      if (n > maxNum) maxNum = n;
     }
-    throw err;
   }
+  const next = maxNum + 1;
+  const shortNumber = String(next).padStart(3, '0');
+  return { code: `VLA-${shortNumber}`, shortNumber };
+}
+
+export function suggestRoundMrp(price: number): number {
+  return Math.max(price + 10, Math.ceil((price * 1.95) / 10) * 10);
 }
 
 export function computeStats(products: Product[], categories: Category[]): CatalogStats {
@@ -121,7 +135,6 @@ export function filterAndSortProducts(products: Product[], query: ProductQuery):
         p.code.toLowerCase() === normalized ||
         p.shortNumber.includes(q) ||
         p.name.toLowerCase().includes(q) ||
-        p.originalFile.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q) ||
         p.tags.some((t) => t.toLowerCase().includes(q)) ||
         (p.price !== null && String(p.price) === q)

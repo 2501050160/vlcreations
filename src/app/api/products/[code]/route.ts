@@ -1,29 +1,22 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { getRequestSession, redactProduct } from '@/lib/auth';
-import { normalizeCode, readCategories, readProducts, writeProducts } from '@/lib/catalog';
+import { getRequestAdminSession, getRequestSession, redactProduct } from '@/lib/auth';
+import {
+  normalizeCode,
+  readCategories,
+  readProducts,
+  suggestRoundMrp,
+  VALID_CATEGORY_IDS,
+  writeProducts,
+} from '@/lib/catalog';
+import { readSettings } from '@/lib/store';
 import type { CategoryId } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
 
-const validCategoryIds = [
-  'hair-clip',
-  'hair-clip-extension-clips',
-  'horizontal-hair-clip',
-  'safety-pin',
-  'pendant-earrings',
-  'only-earrings',
-  'earrings-extension',
-  'earrings-with-extension',
-  'hair-clip-earrings',
-  'hair-clip-extension',
-  'full-set',
-  'uncategorized',
-] as const;
-
 const patchSchema = z.object({
   name: z.string().min(1).max(120).optional(),
-  category: z.enum(validCategoryIds).optional(),
+  category: z.enum(VALID_CATEGORY_IDS).optional(),
   price: z.number().int().positive().max(100000).nullable().optional(),
   mrp: z.number().int().positive().max(200000).nullable().optional(),
   tags: z.array(z.string().max(40)).max(20).optional(),
@@ -35,18 +28,24 @@ export async function GET(
   context: { params: Promise<{ code: string }> }
 ) {
   const session = getRequestSession(req);
+  const adminSession = getRequestAdminSession(req);
+  const settings = await readSettings();
+  const canViewPrices =
+    session.authenticated || adminSession.authenticated || settings.publicPricesEnabled;
+
   const { code } = await context.params;
   const normalized = normalizeCode(code);
   const products = await readProducts();
   const product = products.find((p) => p.code.toUpperCase() === normalized);
 
-  if (!product) {
+  if (!product || (product.hidden && !adminSession.authenticated)) {
     return NextResponse.json({ error: `Product ${normalized} not found` }, { status: 404 });
   }
 
   return NextResponse.json({
-    product: session.authenticated ? product : redactProduct(product),
+    product: canViewPrices ? product : redactProduct(product),
     authenticated: session.authenticated,
+    canViewPrices,
   });
 }
 
@@ -55,7 +54,8 @@ export async function PATCH(
   context: { params: Promise<{ code: string }> }
 ) {
   const session = getRequestSession(req);
-  if (!session.authenticated) {
+  const adminSession = getRequestAdminSession(req);
+  if (!session.authenticated && !adminSession.authenticated) {
     return NextResponse.json(
       { error: 'Please log in to edit product details.' },
       { status: 401 }
@@ -92,11 +92,10 @@ export async function PATCH(
   const nextPrice = updates.price !== undefined ? updates.price : current.price;
   let nextMrp = updates.mrp !== undefined ? updates.mrp : current.mrp;
   if (nextPrice !== null && (nextMrp === null || nextMrp <= nextPrice)) {
-    nextMrp = Math.ceil((nextPrice * 1.9) / 10) * 10;
+    nextMrp = suggestRoundMrp(nextPrice);
   }
 
-  const discountAmount =
-    nextPrice !== null && nextMrp !== null ? nextMrp - nextPrice : null;
+  const discountAmount = nextPrice !== null && nextMrp !== null ? nextMrp - nextPrice : null;
   const discountPercent =
     nextPrice !== null && nextMrp !== null && nextMrp > 0
       ? Math.round(((nextMrp - nextPrice) / nextMrp) * 100)

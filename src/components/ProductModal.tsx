@@ -26,6 +26,7 @@ interface ProductModalProps {
   product: Product | null;
   categories: Category[];
   isAuthenticated: boolean;
+  canViewPrices: boolean;
   showPrices: boolean;
   isFavorite: boolean;
   cartQty: number;
@@ -47,6 +48,7 @@ export function ProductModal({
   product,
   categories,
   isAuthenticated,
+  canViewPrices,
   showPrices,
   isFavorite,
   cartQty,
@@ -294,9 +296,9 @@ export function ProductModal({
                 {product.name}
               </h2>
 
-              {/* Price showcase (locked behind login; toggleable once logged in) */}
+              {/* Price showcase (locked behind login unless admin enabled public rates) */}
               <AnimatePresence mode="wait">
-                {!isAuthenticated ? (
+                {!canViewPrices ? (
                   <motion.div
                     key="modal-price-locked"
                     initial={{ opacity: 0 }}
